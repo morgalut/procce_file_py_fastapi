@@ -1,0 +1,60 @@
+# =========================
+# Application
+# =========================
+APP_ENV=development
+APP_NAME=ingest-service
+LOG_LEVEL=info
+
+# =========================
+# Database (Postgres + pgvector)
+# =========================
+POSTGRES_USER=app
+POSTGRES_PASSWORD=app
+POSTGRES_DB=app
+POSTGRES_HOST=db
+POSTGRES_PORT=5432
+
+DATABASE_URL=postgresql+psycopg://app:app@localhost:5432/app
+
+# =========================
+# Embeddings
+# =========================
+EMBEDDING_DIM=1536
+
+# Dense embedding model (logical name for tracking)
+DENSE_MODEL=text-embedding-3-small
+
+# =========================
+# Vector Compression
+# =========================
+# Supported: int8 | bin | pq (pq later)
+COMPRESS_SCHEME=int8
+
+# =========================
+# SPLADE (Sparse Lexical Expansion)
+# =========================
+# Logical model name (used for metadata + versioning)
+SPLADE_MODEL=naver/splade-cocondenser-ensembledistil
+
+# If you later enable real SPLADE with transformers/torch
+SPLADE_DEVICE=cpu
+SPLADE_MAX_TOKENS=512
+
+# =========================
+# Chunking (default runtime config)
+# =========================
+TEXT_CHUNK_TARGET_CHARS=1200
+TEXT_CHUNK_OVERLAP_CHARS=150
+TABLE_ROWS_PER_CHUNK=50
+
+# =========================
+# Rating / Quality
+# =========================
+RATING_METHOD=heuristic-v1
+
+# =========================
+# Performance / Safety
+# =========================
+MAX_FILE_SIZE_MB=800
+MAX_CHUNKS_PER_FILE=5000
+ENABLE_SPLADE=true
